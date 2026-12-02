@@ -2,7 +2,7 @@
 
 **Most films carry text only on the end card**, and it arrives with one simple opacity rise. Everything else in this file is for the rarer films whose brief asks for more. Do not reach for the presets because they exist.
 
-Read this before you put any word on screen. Text in a cinematic brand film is rare, small, still and exact. Frame counts are **@30 fps (@25 fps in brackets)**; for 24 fps use the 25 fps value. Shared numbers (read time, end-card hold) are in `numbers.md` §2 and §8.
+Read this before you put any word on screen. Text in a cinematic brand film is rare, small, still and exact. For pairings that worked in practice, sizes for 4:5, LED and cinema screens, optical centring in boxes, glyph and licence checks and text-free masters, read `typography.md`. Frame counts are **@30 fps (@25 fps in brackets)**; for 24 fps use the 25 fps value. Shared numbers (read time, end-card hold) are in `numbers.md` §2 and §8.
 
 **How text gets into the film.** `render.py` does not typeset. It overlays **pre-designed PNG layers** (end card, logo, slogan) through the plan's `overlays` field, with opacity fades only: no movement, no scale, no blur. Design those layers elsewhere: in Remotion or HyperFrames (sections 10–11), or in a design tool, or use the client's supplied end card exported 1:1. A still image (a supplied end card or photo) can also be a shot of its own. Exact keys: `templates/edit_plan.example.json` and `render.py --help`. Anything that animates beyond an opacity rise is rendered in Remotion/HyperFrames or the NLE.
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.0 (2026-12-02)
+
+**Speech films, colour craft and typography.**
+
+### New
+- **`references/speech.md`**: interviews, testimonials, piece-to-camera and prompted reads. Laws: only the speaker is heard; every version holds the whole message; cut only where every microphone is silent; prove each piece on its own. Take selection, stumbles, jump cuts, J/L-cuts, dialogue sound, transcripts and reporting.
+- **`scripts/speech.py`**: `align` (offset between two recordings), `silence` (silences shared by every mic), `who` (speaker vs another voice per 0.25 s, from the level difference between a near and a far mic plus near-mic brightness, with a two-cluster threshold per file), `check` and `snap` for a cut list, `coverage` (word transcript vs script: missing words, repeats; Unicode NFC), `render` (cut, 30/40 ms audio fades, optional dialogue clean-up, two-pass −16 LUFS measured on the stereo output). Field-tested on a real prompted interview (camera + phone near the prompter): the offset matched the hand-measured one within 12 ms, and `check` caught every prompter piece while flagging 2 of 11 clean pieces for a listen.
+- **`references/colour-craft.md`**: palette theory as used in grading, subject separation and local light, a colourist's method, skin numbers, genre specifics, looks written as recipes, failures and how to detect them.
+- **`references/typography.md`**: pairings that worked, sizes per format and screen, tracking and leading, optical centring in boxes, glyph coverage and licence checks, text-free masters, per-line entrances.
+- `numbers.md` §10 (speech), `by-hand.md` §10 (speech recipes for the method edition).
+- `selftest.py`: 9 speech checks on two synthetic microphones, including a negative offset, Turkish I/ı casing and a broken plan (35 checks in all).
+
+### Notes
+- `speech.py render` seeks each piece on its own input, so memory does not grow with piece length or order; it tone-maps HLG/PQ phone video to BT.709 (needs ffmpeg with zscale) instead of mislabelling it.
+- Speech loudness target (−16 LUFS) is now stated in `sound-music.md`; typography sizes for 16:9 match the frame-height shares and never go under the 28 px floor; leading values agree with `type-and-motion.md`.
+
 ## 1.1.1 (2026-11-27)
 
 **Windows fix.** On Windows the LUT log conversion (`lut3d`) and stabilisation (`vidstabdetect` / `vidstabtransform`) failed, because a path such as `C:\Users\...\Temp\stab003.trf` breaks an ffmpeg filter string (`:` separates options and `\` escapes). A new `ff_path()` in `scripts/_common.py` turns backslashes into slashes, escapes `:` and quotes the whole path. `lut_filter()` and `render.py` use it for every file path given to a filter. The quoted form is also valid on macOS and Linux, so it is used everywhere.

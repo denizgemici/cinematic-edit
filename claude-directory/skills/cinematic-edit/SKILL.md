@@ -1,11 +1,11 @@
 ---
 name: cinematic-edit
-description: Edits real camera footage into premium, cinematic brand films and reels the way a working advertising director does. Checks frame rate, log profile, rotation and bit depth first; watches every clip end to end to find its best moments; judges each shot artistically (beauty first, real defects second); builds one controlling idea and a structure; finishes every shot (log conversion, straightening, stabilising, reframing, slow motion); cuts to music; checks the cut and asks an independent critic; renders with ffmpeg or hands a shot list to an NLE. Use for editing, cutting, montage, reels, ad films, brand films, B-roll, food, restaurant, hotel, architecture, fashion or product videos, slow motion, speed ramps, colour from S-Log3, F-Log, F-Log2, V-Log, Apple Log or other log footage, reference-film analysis, pacing, or making a video "cinematic".
+description: Edits real camera footage into premium, cinematic brand films and reels the way a working advertising director does. Checks frame rate, log profile, rotation and bit depth first; watches every clip end to end to find its best moments; judges each shot artistically (beauty first, real defects second); builds one controlling idea and a structure; finishes every shot (log conversion, straightening, stabilising, reframing, slow motion); cuts to music; checks the cut and asks an independent critic; renders with ffmpeg or hands a shot list to an NLE. Use for editing, cutting, montage, reels, ad films, brand films, B-roll, food, restaurant, hotel, architecture, fashion or product videos, interviews, testimonials, piece-to-camera and prompted reads, slow motion, speed ramps, colour from S-Log3, F-Log, F-Log2, V-Log, Apple Log or other log footage, reference-film analysis, pacing, or making a video "cinematic".
 license: Apache-2.0
 metadata:
   author: Deniz Gemici
   url: https://denizgemici.com
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Cinematic Edit
@@ -129,6 +129,10 @@ Render the final film (`references/by-hand.md` §7), or give a human editor the 
 
 Report in a few plain sentences: the idea, the structure, what each check said, what you fixed, **what you did not check** (for example: music not heard and beat grid unverified, not watched on a phone, colour not graded in the NLE, music licence not verified, critic did not see the final version). Never present a guess as a check.
 
+## Speech films
+
+When people talk on camera (interview, testimonial, piece-to-camera, a prompted read), read `references/speech.md` before choosing anything. Its laws sit beside the non-negotiables: **only the speaker is heard** (no prompter, interviewer or crew, not even as a muffled tail), **every version holds the whole message**, **cut only where every microphone is silent**, and **prove each kept piece on its own** (a second mic near the other voices, a per-piece transcript, mouth against sound).
+
 ## Reference files (read when the step needs them)
 
 - `references/by-hand.md`: ffprobe/ffmpeg recipes for every measurement, render and check in this workflow
@@ -139,8 +143,11 @@ Report in a few plain sentences: the idea, the structure, what each check said, 
 - `references/finishing.md`: best window, rotation, straightening, stabilising, reframing, push-ins, grade fields
 - `references/slow-motion.md`: frame rates, conform vs deep slow, ramps, interpolation, tool recommendations
 - `references/colour.md`: log formats, official transforms, the LUT check, grading order, matching, delivery
+- `references/colour-craft.md`: palette theory, subject separation and local light, colourist method, skin, genre specifics, looks as recipes
+- `references/speech.md`: interviews, testimonials and prompted reads: only the speaker heard, cuts in silence shared by every mic, full-script coverage, dialogue sound
 - `references/sound-music.md`: music choice, cutting to music when you cannot hear it, sound design, loudness
 - `references/type-and-motion.md`: end cards, PNG overlays, typography, motion presets, safe areas
+- `references/typography.md`: pairings that worked, sizes per format and screen, optical centring, glyph and licence checks, text-free masters
 - `references/genres.md`: food, hospitality and architecture, fashion, product, people
 - `references/tricks.md`: cinematic tricks catalogue, premium vs cheap
 - `references/qc.md`: final checklist and honest reporting

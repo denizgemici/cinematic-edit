@@ -192,3 +192,33 @@ Look at every page, then pull 2–3 full-resolution stills of the hero and the l
 ## 9. NLE hand-off
 
 When the grade or final cut happens in Premiere Pro or DaVinci Resolve, hand over a shot list from `edit_plan.json`: per shot the source file, source in/out (timecode), timeline position, speed or ramp keys, rotation, straighten angle, reframe, and the reason. The editor rebuilds it on the original camera files with the camera's official colour management. The full edition at https://github.com/denizgemici/cinematic-edit exports this as a timeline file.
+
+## 10. Speech (stands in for `speech.py`)
+
+**Align two recordings** (camera and a phone near the prompter). Clap on camera if you can. Otherwise export both as 16 kHz mono WAV and find the lag where their loudness envelopes match best:
+```
+ffmpeg -i CAMERA -vn -ac 1 -ar 16000 cam.wav
+ffmpeg -i PHONE  -vn -ac 1 -ar 16000 far.wav
+```
+Then line up the first sharp sound (a clap, a "p", a cough) in both by eye in an audio editor. Phone time = camera time + offset.
+
+**Silences on each track**, then keep only the overlaps (shared silence):
+```
+ffmpeg -i cam.wav -af silencedetect=noise=-40dB:d=0.08 -f null - 2>&1 | grep silence_
+ffmpeg -i far.wav -af silencedetect=noise=-40dB:d=0.08 -f null - 2>&1 | grep silence_
+```
+Shift the far track's times by −offset. A cut may only sit inside an interval that is silent on both. Set `noise` about 24 dB under each track's speech level.
+
+**Who is talking** in a stretch: compare the level on both mics over 0.25 s windows (4000 samples at 16 kHz).
+```
+ffmpeg -ss A -to B -i cam.wav -af asetnsamples=4000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level -f null - 2>&1 | grep RMS
+```
+Run the same on far.wav (shifted). Where the far mic gets much louder relative to the camera mic than during the speaker's own lines, and the camera sound turns dull, someone else is talking. Listen to every such window.
+
+**Transcript vs script:** transcribe each kept piece on its own with word times (any local Whisper) and compare with the script word by word: missing words, repeated words or phrases, restarts.
+
+**Cut, clean and level** (pieces from one file; repeat the trim lines per piece):
+```
+ffmpeg -i SRC -filter_complex "[0:v]trim=6.91:12.09,setpts=PTS-STARTPTS[v0];[0:a]atrim=6.91:12.09,asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st=5.14:d=0.04[a0];[0:v]trim=14.17:16.63,setpts=PTS-STARTPTS[v1];[0:a]atrim=14.17:16.63,asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st=2.42:d=0.04[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a];[a]aformat=channel_layouts=mono,highpass=f=80,afftdn=nr=18:nf=-44:tn=1,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,pan=stereo|c0=c0|c1=c0[ac]" -map "[v]" -map "[ac]" -c:v libx264 -crf 16 -c:a pcm_s16le cut.mov
+```
+Then two-pass loudness to −16 LUFS on the stereo result (measure with `loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json`, apply with the measured values and `linear=true`), as in §7.

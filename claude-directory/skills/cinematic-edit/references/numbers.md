@@ -132,3 +132,17 @@ These four rhythm rules together can force every film into one shape. Treat each
 | Black point / white point | p0.5 at 2–5 %; p99.5 at 92–97 %, rolled off [heuristic] |
 | Global saturation | 95–110 % [heuristic] |
 | Skin (Lab hue) | [heuristic] Measure the subject's own skin; do not pull every face to one number. Rough ranges: light/rosy 38–47°, medium/olive 44–55°, deep 45–60°; chroma about 15–30. A hue well above the person's real tone reads jaundiced; well below reads sunburnt |
+
+## 10. Speech (`speech.md`)
+
+| What | Number | Note |
+|---|---|---|
+| Shared silence | every mic ≥ 24 dB under its own loud level, ≥ 80 ms | where a cut may go |
+| Edge padding | in: 80 ms before speech; out: 150 ms after | `speech.py snap` |
+| Audio fades on every edge | 30 ms in, 40 ms out | no hard audio cuts |
+| Other voice in a piece | ≥ 2 consecutive 0.25 s windows = FAIL; 1 = listen | `speech.py check` |
+| Edge guard | 0.3 s around every piece | tails of a prompter live here |
+| Speech loudness | −16 LUFS integrated, −1.5 dBTP, measured on the stereo output | dual-mono reads ≈ 3 LU above its mono source |
+| Denoise | ≤ about 20 dB reduction | more sounds watery [heuristic] |
+| Music under speech | ≥ 8 LU below | duck 100–300 ms ramps |
+| Mouth vs sound | sound > −30 dB with almost no mouth movement = someone else | check the finished film too |

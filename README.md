@@ -20,6 +20,8 @@ Most AI edits look the same: random cuts on every beat, template transitions, te
 7. **Cuts to music.** Beat and phrase grid in frames, energy curve, quiet moments.
 8. **Checks before anyone sees it.** Plan check (rhythm, repeats, upscaling, slow-motion ratios, log left flat by a wrong LUT), render QC (black and flash frames, judder, tears, loudness, colour tags), contact and cut-pair sheets, an independent critic prompt.
 9. **Hands off to humans.** Renders with ffmpeg (finished PNG end cards and logos are overlaid with simple opacity fades), or exports a Premiere Pro / DaVinci Resolve timeline linked to the original camera files, with the reason for every shot in a marker (experimental: not yet import-tested in Premiere Pro / DaVinci Resolve).
+10. **Edits people who talk.** Interviews, testimonials and prompted reads: only the speaker is heard (a second mic near the prompter proves it piece by piece), cuts sit only in silence shared by every mic, every version says the whole script, dialogue clean-up to −16 LUFS.
+11. **Colour and type craft.** A colourist's method and palette theory with measured skin numbers; type pairings, sizes per screen, optical centring and glyph checks.
 
 ## Install
 

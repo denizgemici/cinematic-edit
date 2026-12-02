@@ -134,6 +134,7 @@ Measure with ITU-R BS.1770 (ffmpeg `ebur128` or `loudnorm`). `render.py` normali
 
 Working rules:
 - **Social/web master:** −14 ±1 LUFS, true peak ≤ −1 dBTP (−1.5 to −2 preferred, because platforms re-encode to AAC). Louder masters only get turned down and lose punch.
+- **Speech-led social films** (interview, testimonial, piece-to-camera): −16 LUFS, true peak ≤ −1.5 dBTP. It sits inside the social convention range above and is the common speech target for streaming (AES TD1008 recommends −16 to −20 for speech) [heuristic for social]. A film led by music stays at −14 ±1.
 - **Broadcast:** use the broadcaster's spec (−23/−1 EBU, −24/−2 US). Never send the social master to TV.
 - **Two-pass loudnorm:** pass 1 measures, pass 2 applies with `linear=true`. Linear mode is only a request: read `normalization_type` in the pass-2 JSON. If it says `dynamic`, the filter compressed the audio; lower the target, loosen the peak, or use plain gain plus a limiter.
 - Do not trust NLE "auto-match" loudness for the master (fixed targets, fails on short clips); use a loudness meter or ffmpeg.

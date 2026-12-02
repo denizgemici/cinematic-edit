@@ -2,6 +2,8 @@
 
 Read this before touching colour on any shot. Numbers marked **[heuristic]** are starting values from practice, not standards: measure and adjust. Everything else comes from a manufacturer, a standard, or a measured result.
 
+For palette theory, subject separation, skin, genre specifics and look recipes (the creative side), read `references/colour-craft.md`.
+
 ## Contents
 1. Golden rules
 2. Per-camera table

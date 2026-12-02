@@ -1,11 +1,11 @@
 ---
 name: cinematic-edit
-description: Edits real camera footage into premium, cinematic brand films and reels the way a working advertising director does. Checks frame rate, log profile, rotation and bit depth first; watches every clip end to end to find its best moments; judges each shot artistically (beauty first, real defects second); builds one controlling idea and a structure; finishes every shot (log conversion, straightening, stabilising, reframing, slow motion); cuts to music; checks the cut with numbers and an independent critic; renders with ffmpeg or exports a Premiere/Resolve timeline. Use for editing, cutting, montage, reels, ad films, brand films, B-roll, food, restaurant, hotel, architecture, fashion or product videos, slow motion, speed ramps, colour from S-Log3, F-Log, F-Log2, V-Log, Apple Log or other log footage, reference-film analysis, pacing, or making a video "cinematic".
+description: Edits real camera footage into premium, cinematic brand films and reels the way a working advertising director does. Checks frame rate, log profile, rotation and bit depth first; watches every clip end to end to find its best moments; judges each shot artistically (beauty first, real defects second); builds one controlling idea and a structure; finishes every shot (log conversion, straightening, stabilising, reframing, slow motion); cuts to music; checks the cut with numbers and an independent critic; renders with ffmpeg or exports a Premiere/Resolve timeline. Use for editing, cutting, montage, reels, ad films, brand films, B-roll, food, restaurant, hotel, architecture, fashion or product videos, interviews, testimonials, piece-to-camera and prompted reads, slow motion, speed ramps, colour from S-Log3, F-Log, F-Log2, V-Log, Apple Log or other log footage, reference-film analysis, pacing, or making a video "cinematic".
 license: Apache-2.0
 metadata:
   author: Deniz Gemici
   url: https://denizgemici.com
-  version: 1.1.1
+  version: 1.2.0
 ---
 
 # Cinematic Edit
@@ -48,6 +48,7 @@ House rules (a brand's or an editor's own laws) override every default in this s
 | `scripts/qc.py` | Checks the render: contact pages, cut-pair sheet, black/frozen/duplicated frames, jumps, loudness, tags |
 | `scripts/export_xml.py` | Timeline for Premiere Pro / DaVinci Resolve (FCP7 XML) linking the original clips, with a marker per shot. Experimental: not yet import-tested in Premiere Pro / DaVinci Resolve |
 | `scripts/lutcheck.py` | Checks that a LUT really converts a log clip (range and chroma with the LUT off and on) |
+| `scripts/speech.py` | Speech films: aligns two recordings, lists silences shared by every mic, scores who is talking (speaker vs prompter/interviewer) per 0.25 s, checks and snaps a cut list, compares a word transcript with the script, renders the cut with dialogue clean-up at −16 LUFS |
 | `scripts/selftest.py` | Offline end-to-end test of every script (about 15 s); run it after installing |
 
 If ffmpeg is not on PATH, set `CE_FFMPEG` and `CE_FFPROBE`. Run each script with `--help` for options. Scanning takes about 2 s per short clip with a LUT, so a large folder takes minutes: run it in the background and keep working on the brief.
@@ -166,6 +167,10 @@ Then launch an **independent critic sub-agent** with the prompt in `references/s
 
 Report in a few plain sentences: the idea, the structure, what each check said, what you fixed, **what you did not check** (for example: music not heard and beat grid unverified, not watched on a phone, colour not graded in the NLE, music licence not verified, critic did not see the final version). Never present a guess as a check.
 
+## Speech films
+
+When people talk on camera (interview, testimonial, piece-to-camera, a prompted read), read `references/speech.md` before choosing anything. Its laws sit beside the non-negotiables: **only the speaker is heard** (no prompter, interviewer or crew, not even as a muffled tail), **every version holds the whole message**, **cut only where every microphone is silent**, and **prove each kept piece on its own** (a second mic near the other voices, a per-piece transcript, mouth against sound).
+
 ## Reference files (read when the step needs them)
 
 - `references/numbers.md`: every shared number in one table; wins over any other file
@@ -175,8 +180,11 @@ Report in a few plain sentences: the idea, the structure, what each check said, 
 - `references/finishing.md`: best window, rotation, straightening, stabilising, reframing, push-ins, grade fields
 - `references/slow-motion.md`: frame rates, conform vs deep slow, ramps, interpolation, tool recommendations
 - `references/colour.md`: log formats, official transforms, the LUT check, grading order, matching, delivery
+- `references/colour-craft.md`: palette theory, subject separation and local light, colourist method, skin, genre specifics, looks as recipes
+- `references/speech.md`: interviews, testimonials and prompted reads: only the speaker heard, cuts in silence shared by every mic, full-script coverage, dialogue sound
 - `references/sound-music.md`: music choice, cutting to music when you cannot hear it, sound design, loudness
 - `references/type-and-motion.md`: end cards, PNG overlays, typography, motion presets, safe areas
+- `references/typography.md`: pairings that worked, sizes per format and screen, optical centring, glyph and licence checks, text-free masters
 - `references/genres.md`: food, hospitality and architecture, fashion, product, people
 - `references/tricks.md`: cinematic tricks catalogue, premium vs cheap
 - `references/qc.md`: final checklist and honest reporting

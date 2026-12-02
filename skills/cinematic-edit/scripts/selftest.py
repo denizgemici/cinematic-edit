@@ -21,6 +21,10 @@ no network are needed. It checks:
   qc          frame count matches, no false judder; a 25 % slowdown of 50p
               without interpolation IS reported as judder
   export_xml  built-in XML self-test plus a structural check of the real plan
+  speech      two synthetic mics, two voices: align finds the offset, check
+              passes the close speaker and fails the distant prompter, snap
+              moves edges into shared silence, coverage finds a missing word
+              and a repeat (Turkish letters), render lands at -16 LUFS
   bt470bg     a BT.601-tagged clip (phones, screen recordings) renders, scans
               and passes through lutcheck without a filter error
 
@@ -163,6 +167,122 @@ def make_media(tmp):
         with open(os.path.join(tmp, name), "w") as fh:
             fh.write("\n".join(lines) + "\n")
     return A, LOGC, M, logo, card, tex
+
+
+def test_speech(tmp):
+    """Two microphones, two voices: a bright close 'speaker' and a dull distant 'prompter'."""
+    import wave
+    sr, dur, lag = 16000, 16.0, 0.30
+    rng = np.random.default_rng(7)
+    n = int(sr * dur)
+
+    def voice(bright):
+        x = rng.standard_normal(n)
+        spec = np.fft.rfft(x)
+        f = np.fft.rfftfreq(n, 1.0 / sr)
+        spec[(f < 150) | (f > (6000 if bright else 1400))] = 0
+        x = np.fft.irfft(spec, n)
+        t = np.arange(n) / sr
+        return x / np.abs(x).max() * (0.55 + 0.45 * np.sin(2 * np.pi * 4.0 * t))  # syllables
+
+    def gate(spans):
+        g = np.zeros(n)
+        for a, b in spans:
+            g[int(a * sr):int(b * sr)] = 1.0
+        return np.convolve(g, np.ones(160) / 160, "same")
+
+    spk, prm = [(1.0, 4.0), (7.0, 10.0), (12.5, 15.0)], [(4.5, 6.5), (10.5, 12.0)]
+    S, P = voice(True) * gate(spk), voice(False) * gate(prm)
+    floor = 0.001 * rng.standard_normal(n)
+    near = 0.5 * S + 0.12 * P + floor
+    farv = 0.11 * S + 0.5 * P + floor
+    far = np.concatenate([0.001 * rng.standard_normal(int(lag * sr)), farv])[:n]
+
+    def wav(path, x):
+        with wave.open(path, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(sr)
+            w.writeframes((np.clip(x, -1, 1) * 32000).astype("<i2").tobytes())
+
+    wav(os.path.join(tmp, "near.wav"), near)
+    wav(os.path.join(tmp, "far.wav"), far)
+    nearv = os.path.join(tmp, "near.mp4")
+    ff("-f", "lavfi", "-i", "testsrc2=size=320x180:rate=25:duration=%.1f" % dur, "-i", os.path.join(tmp, "near.wav"),
+       "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", nearv)
+
+    rc, out = script("speech.py", "align", nearv, os.path.join(tmp, "far.wav"))
+    try:
+        off = float(out.split("offset")[1].split("s")[0])
+    except (IndexError, ValueError):
+        off = 99.0
+    ok("speech: align finds the second mic's offset", rc == 0 and abs(off - lag) < 0.02, "%.3f s (true %.2f)" % (off, lag))
+    # negative offset on a short pair (the far recorder started earlier)
+    wav(os.path.join(tmp, "far_early.wav"), np.concatenate([farv[int(lag * sr):], 0.001 * rng.standard_normal(int(lag * sr))]))
+    wav(os.path.join(tmp, "near_short.wav"), near[:int(12 * sr)])
+    rc, out = script("speech.py", "align", os.path.join(tmp, "near_short.wav"), os.path.join(tmp, "far_early.wav"))
+    try:
+        off2 = float(out.split("offset")[1].split("s")[0])
+    except (IndexError, ValueError):
+        off2 = 99.0
+    ok("speech: align finds a negative offset on a short pair", rc == 0 and abs(off2 + lag) < 0.02,
+       "%.3f s (true %.2f)" % (off2, -lag))
+
+    plan = {"sources": {"cam": {"file": "near.mp4", "far": "far.wav", "far_offset": lag}},
+            "pieces": [["cam", 1.1, 3.9], ["cam", 7.1, 9.9], ["cam", 4.6, 6.4], ["cam", 12.6, 14.9]],
+            "lufs": -16, "clean": True}
+    pp = os.path.join(tmp, "speech.json")
+    json.dump(plan, open(pp, "w"))
+    rc, out = script("speech.py", "check", pp)
+    st = [ln.split()[0] for ln in out.splitlines() if " piece " in ln]
+    ok("speech: check passes the speaker and fails the prompter", st == ["PASS", "PASS", "FAIL", "PASS"],
+       " ".join(st) if st else out[-300:])
+
+    plan["pieces"] = [["cam", 1.3, 3.7], ["cam", 7.25, 9.8]]
+    json.dump(plan, open(pp, "w"))
+    sp = os.path.join(tmp, "speech_snap.json")
+    rc, out = script("speech.py", "snap", pp, "--out", sp)
+    if rc == 0:
+        q = json.load(open(sp))["pieces"]
+        good = all(abs(x[1] - y) < 0.35 and abs(x[2] - z) < 0.35 for x, (y, z) in zip(q, [(1.0, 4.0), (7.0, 10.0)]))
+        ok("speech: snap moves edges into the shared silences", good and "WARN" not in out, str(q))
+    else:
+        ok("speech: snap runs", False, out[-300:])
+
+    words = {"segments": [{"words": [{"word": w, "start": i * 0.4} for i, w in
+                                     enumerate("İstanbul'da sadece on sadece on kişilik yer var".split())]}]}
+    wj = os.path.join(tmp, "words.json")
+    json.dump(words, open(wj, "w", encoding="utf-8"), ensure_ascii=False)
+    sc = os.path.join(tmp, "script.txt")
+    open(sc, "w", encoding="utf-8").write("İstanbul'da sadece on kişilik yerimiz var.")
+    rc, out = script("speech.py", "coverage", wj, sc)
+    miss = out.split("missing:")[1].splitlines()[0] if "missing:" in out else ""
+    ok("speech: coverage finds the missing word and the repeat", rc == 1 and "yerimiz" in miss and "sadece on" in out,
+       out.strip()[-200:])
+    json.dump({"segments": [{"text": "İSTANBUL ışık çok çok güzel"}]}, open(wj, "w", encoding="utf-8"), ensure_ascii=False)
+    open(sc, "w", encoding="utf-8").write("istanbul IŞIK çok çok güzel")
+    rc, out = script("speech.py", "coverage", wj, sc)
+    ok("speech: coverage handles Turkish I/ı and a doubled word in the script", rc == 0, out.strip()[-200:])
+
+    json.dump({"sources": {"cam": {"file": "near.mp4"}}, "pieces": [["cma", 1, 2], ["cam", 3, 2]]}, open(pp, "w"))
+    rc, out = script("speech.py", "check", pp)
+    ok("speech: a broken plan gives clear errors, no traceback",
+       rc != 0 and "unknown source" in out and "in < out" in out and "Traceback" not in out, out.strip()[-200:])
+    json.dump(plan, open(pp, "w"))
+
+    ro = os.path.join(tmp, "speech_out.mp4")
+    rc, out = script("speech.py", "render", sp if os.path.exists(sp) else pp, "--out", ro)
+    if ok("speech: render runs", rc == 0, out[-300:] if rc else ""):
+        meas = subprocess.run([find_tool("ffmpeg"), "-hide_banner", "-i", ro, "-af", "ebur128", "-f", "null", "-"],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE).stderr.decode("utf-8", "replace")
+        try:
+            lufs = float(meas.split("Integrated loudness:")[1].split("I:")[1].split("LUFS")[0])
+        except (IndexError, ValueError):
+            lufs = 0.0
+        ok("speech: render lands at -16 LUFS (+-1)", abs(lufs + 16) <= 1.0, "%.1f LUFS" % lufs)
+        vs = video_stream(ffprobe_json(ro))
+        tags = (vs.get("color_primaries"), vs.get("color_transfer"), vs.get("color_space"))
+        ok("speech: render tags BT.709", tags == ("bt709", "bt709", "bt709"), str(tags))
 
 
 def main():
@@ -332,6 +452,9 @@ def main():
                "frames without motion %d, jerk %.2f" % (still, cv))
         else:
             ok("render: push plan runs", False, out[-300:])
+
+        print("speech")
+        test_speech(tmp)
     finally:
         if a.keep:
             print("kept:", tmp)
