@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   author: Deniz Gemici
   url: https://denizgemici.com
-  version: 1.2.0
+  version: 1.2.1
 ---
 
 # Cinematic Edit
@@ -27,7 +27,7 @@ Before anything else, look for `CINEMATIC_HOUSE_RULES.md` in the project and rea
 3. **One film, one idea.** Write the sentence the whole film obeys before choosing shots. Beautiful shots in a row are not a film.
 4. **Judge every shot as an image on its own: beauty first, real defects second.** Partial framing (only a hand, only a chest, a body cut by the frame, a back, a face in shadow) is a choice, not a mistake. Continuity is a placement note, never a reason to reject a shot.
 5. **No camera shot is used as shot.** Each one is converted, levelled, stabilised when that works cleanly (otherwise another window or another shot), reframed, given its speed and trimmed to its best window.
-6. **Log footage is converted with the camera maker's official transform before you judge it.** Never build the look on a homemade LUT. The LUT in ffmpeg is a viewing transform; the grade is a separate step.
+6. **Log footage is converted with the camera maker's official transform before you judge it, and only log footage.** Rec.709 clips from the same shoot get no log transform. Prove the transform of every clip before export (`references/field-lessons.md` §1). Never build the look on a homemade LUT. The LUT in ffmpeg is a viewing transform; the grade is a separate step.
 7. **Slow motion is central.** A clean second of high-frame-rate footage becomes two seconds. Conformed 50p at half speed has no quota and is not "wedding video"; deep slow motion (k ≥ 4, ramps, hang-and-snap) is used as moments where the event earns it.
 8. **Restraint reads premium.** Hard cuts by default; locked frames by default (a digital push on at most about a third of shots); no template transitions; **no stock whooshes and no white flashes, ever**; no dark boxes behind text; effects barely noticeable. Most films carry text only on the end card, with a simple opacity rise.
 9. **End on the result** of the film's subject (the serve, the bite, the finished room, the garment worn), held long enough to land.
@@ -137,6 +137,7 @@ When people talk on camera (interview, testimonial, piece-to-camera, a prompted 
 
 - `references/by-hand.md`: ffprobe/ffmpeg recipes for every measurement, render and check in this workflow
 - `references/numbers.md`: every shared number in one table; wins over any other file
+- `references/field-lessons.md`: mistakes that cost real jobs and the check that catches each (transform per clip class, lost log tags, dark log, white balance, export containers, GPU contention, bounded searches, end cards, duplicates). **Read before any colour, stabilising or export batch.**
 - `references/shot-judging.md`: artistic rubric, real defects vs non-defects, critic prompt
 - `references/structures.md`: one idea, twelve structures, openings, endings, breath inserts
 - `references/cutting.md`: cut grammar, eye-trace, rhythm, registers, transitions

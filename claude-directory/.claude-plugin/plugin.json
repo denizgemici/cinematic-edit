@@ -1,6 +1,6 @@
 {
   "name": "cinematic-edit",
-  "version": "1.1.0",
+  "version": "1.2.1",
   "description": "Edit real camera footage into premium cinematic brand films: frame-rate-first inventory, whole-clip watching, artistic shot judging, slow motion and speed ramps, log colour, cutting to music, checks and an independent critic.",
   "author": {
     "name": "Deniz Gemici",
@@ -18,7 +18,6 @@
     "ffmpeg",
     "reels"
   ],
-  "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://github.com/denizgemici/cinematic-edit/blob/main/PRIVACY.md",
   "supportUrl": "https://github.com/denizgemici/cinematic-edit/issues",
   "documentationUrl": "https://github.com/denizgemici/cinematic-edit#readme"

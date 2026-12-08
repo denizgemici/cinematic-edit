@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.1 (2026-12-08)
+
+**Field lessons.**
+
+### New
+- **`references/field-lessons.md`**: mistakes that cost real deliveries, each with the check that catches it: one input transform per clip class (log vs Rec.709 from the same shoot) proven per clip before export; intermediate files (stabiliser, transcoder) losing the log tag; grading dark log in a scene-referred space instead of lifting after the display transform; white-balance measurement traps; export presets that write MXF under a `.mov` name and checking the container and frame count instead of the size; GPU contention between stabilising and exporting; bounded file searches using camera numbering; end cards without black gaps; content-based duplicate checks.
+- Non-negotiable 6 now says: only log footage gets a log transform, and every clip's transform is proven before export.
+
+### Changed
+- Method edition (`claude-directory`): removed the bundled icon image, which the directory's automatic review could not check (the listing icon is uploaded separately).
+
 ## 1.2.0 (2026-12-02)
 
 **Speech films, colour craft and typography.**
