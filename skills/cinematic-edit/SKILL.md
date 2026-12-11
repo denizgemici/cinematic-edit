@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   author: Deniz Gemici
   url: https://denizgemici.com
-  version: 1.2.1
+  version: 1.2.2
 ---
 
 # Cinematic Edit

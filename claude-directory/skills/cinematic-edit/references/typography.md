@@ -22,7 +22,7 @@ This file goes deeper than `type-and-motion.md` on the type itself: which pairin
 ## 1. Order of authority
 
 1. **The client's layout file** (PSD/AI/end card): fonts, sizes, positions and colours are measured from it. If a flat PNG/MP4 export disagrees with the layout file, the layout file wins.
-2. **The brand's own font files and rules.** Never a system font or a look-alike download when the brand has a face.
+2. **The brand's own font files and rules.** Never a system font or a look-alike substitute when the brand has a face.
 3. **The approved reference** the client or director supplied.
 4. Only then this file.
 
@@ -105,15 +105,7 @@ Metrics in px at the font size: ascender `A`, descender `D` (positive), cap heig
 
 **Check by numbers, not by eye:** render the text layer alone, take the alpha's ink bounding box inside the box, and compare gaps.
 
-```python
-from PIL import Image
-def gaps(png, box):                       # box = (x0, y0, x1, y1)
-    a = Image.open(png).getchannel("A").crop(box).point(lambda v: 255 if v > 8 else 0)
-    l, t, r, b = a.getbbox()
-    w, h = box[2] - box[0], box[3] - box[1]
-    return {"top": t, "bottom": h - b, "left": l, "right": w - r}
-# pass: |top − bottom| ≤ 1 px and |left − right| ≤ 1 px
-```
+Method: open the text-only render, take its alpha channel, crop it to the box, threshold it (alpha above 8 counts as ink) and take the ink bounding box. The gaps are top = box-top to ink-top, bottom = ink-bottom to box-bottom, and the same for left and right. Pass: |top − bottom| ≤ 1 px and |left − right| ≤ 1 px.
 
 ## 6. No decoration
 
@@ -122,7 +114,7 @@ Typography is type only: size, weight, spacing, colour and place. No flanking da
 ## 7. Supplied fonts and text are never changed
 
 - Use the client's words exactly: same words, order, capitalisation and punctuation. Never add a word, a weekday, a descriptor or a closing line of your own. If an official closing card exists, use it verbatim.
-- **Layout files:** export the text layers 1:1 at their canvas positions and animate only those. If the layout's fonts are not installed, use the file's own rendered text pixels; never re-set them in another face.
+- **Layout files:** export the text layers 1:1 at their canvas positions and animate only those. If the layout's fonts are not on this computer, use the file's own rendered text pixels; never re-set them in another face.
 - **Supplied text images and logos:** composite as given. No shadow, halo, outline or recolouring; the order given is the order of appearance.
 - **Logos:** use the original logo file, not one re-rasterised from a layout's embedded object (those are often low resolution and look soft). Vector sources: rasterise at 2–3× final size, then downsample.
 - A brand's deliberate quirk (for example, a small dotted lowercase i inside an all-caps headline) is kept as is.
@@ -132,17 +124,7 @@ Typography is type only: size, weight, spacing, colour and place. No flanking da
 
 Check coverage **before** designing, not at render. Missing glyphs are silently replaced by a fallback font (a different weight and shape in the middle of a word) or drawn with a fake dot.
 
-```python
-# glyphs.py — python3 glyphs.py Font.ttf copy.txt
-import sys
-from fontTools.ttLib import TTFont
-f = TTFont(sys.argv[1], fontNumber=0)          # fontNumber selects a face in a .ttc
-cmap = f.getBestCmap()
-text = open(sys.argv[2], encoding="utf-8").read()
-need = sorted({c for c in text if not c.isspace()} | set("İıŞşĞğÇçÖöÜü’0123456789"))
-miss = [f"{c} U+{ord(c):04X}" for c in need if ord(c) not in cmap]
-print("missing:", ", ".join(miss) or "none")
-```
+With fontTools: open the font as a TTFont (`fontNumber` selects a face inside a .ttc collection), take its best character map, and list every non-space character of the copy, plus İ ı Ş ş Ğ ğ Ç ç Ö ö Ü ü ’ and the figures 0–9, whose code point is not in that map. Report each missing one with its U+ code. An empty list means the face covers the copy.
 
 What such a check found across a working collection of about twenty display fonts:
 - Most OFL families (Cormorant Garamond, Oswald, Anton, Barlow Condensed, Big Shoulders, Josefin Sans, Teko) covered Turkish fully.
@@ -160,7 +142,7 @@ Also check:
 
 ## 9. Licence checks
 
-- Read the font's own licence fields: `name` ID 13 (licence text) and ID 14 (licence URL), plus `OS/2.fsType` (0 = installable, 2 = restricted, 4 = preview and print, 8 = editable embedding).
+- Read the font's own licence fields: `name` ID 13 (licence text) and ID 14 (where the licence is published), plus `OS/2.fsType` (0 = no embedding restriction, 2 = restricted, 4 = preview and print, 8 = editable embedding).
 - **SIL Open Font License (OFL):** free for commercial video and print, including logos and ads. The font may not be sold on its own; a modified version may not use a Reserved Font Name.
 - Files marked **DEMO**, "Personal Use" or "Free for personal use" are not for ads. Use them for a mock-up only, and say so.
 - Fonts supplied in a client's brand folder are assumed licensed by the client; report missing glyphs, not licence doubts.

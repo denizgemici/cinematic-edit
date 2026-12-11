@@ -164,7 +164,7 @@ Never use a constant step: it reads robotic. The next element starts when the pr
 
 ```ts
 // motion.ts — premium presets; frame values @30 fps
-import { Easing, interpolate, spring } from "remotion";
+// uses Easing, interpolate and spring from Remotion
 
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const EASE = {
@@ -186,8 +186,7 @@ export const settled = (frame: number, fps: number, start: number, len = 24) =>
 
 ```tsx
 // SloganRise.tsx — MASK_RISE: line rises from behind its own baseline, then stays still
-import { useCurrentFrame } from "remotion";
-import { t, EASE } from "./motion";
+// uses useCurrentFrame from Remotion, and t and EASE from motion.ts above
 
 export const SloganRise: React.FC<{ text: string; start: number; size: number;
   family: string; color: string }> = ({ text, start, size, family, color }) => {
@@ -196,7 +195,7 @@ export const SloganRise: React.FC<{ text: string; start: number; size: number;
   return (
     <div style={{ height: size * 1.5, overflow: "hidden" }}>{/* room for İ Ğ Ş Ç */}
       <div style={{ fontFamily: family, fontSize: size, lineHeight: 1.5, color,
-        translate: `0 ${(1 - p) * 100}%`, opacity: Math.min(1, p * 2) }}>
+        translate: "0 " + (1 - p) * 100 + "%", opacity: Math.min(1, p * 2) }}>
         {text}
       </div>
     </div>
@@ -206,8 +205,7 @@ export const SloganRise: React.FC<{ text: string; start: number; size: number;
 
 ```tsx
 // CapsTrackIn.tsx — TRACK_IN: small caps tighten into place
-import { useCurrentFrame } from "remotion";
-import { t, EASE } from "./motion";
+// uses useCurrentFrame from Remotion, and t and EASE from motion.ts above
 
 export const CapsTrackIn: React.FC<{ text: string; start: number; size: number;
   trackEm: number; family: string; color: string }> = ({ text, start, size, trackEm, family, color }) => {
@@ -225,8 +223,8 @@ export const CapsTrackIn: React.FC<{ text: string; start: number; size: number;
 
 ```tsx
 // PlatePush.tsx — PUSH: the only continuous motion lives on the footage
-import { AbsoluteFill, Easing, OffthreadVideo, interpolate, staticFile,
-  useCurrentFrame, useVideoConfig } from "remotion";
+// uses AbsoluteFill, Easing, OffthreadVideo, interpolate, staticFile,
+// useCurrentFrame and useVideoConfig from Remotion
 
 export const PlatePush: React.FC<{ src: string; to?: number }> = ({ src, to = 1.05 }) => {
   const frame = useCurrentFrame();
@@ -271,11 +269,11 @@ Never use `back`, `elastic` or `bounce` eases. Durations in GSAP are seconds: fr
 
 ## 13. Sources
 
-- Remotion timing and easing: https://www.remotion.dev/docs/interpolate
-- Remotion spring: https://www.remotion.dev/docs/spring
-- Remotion fonts: https://www.remotion.dev/docs/fonts
-- Remotion layout utils (`fitText`): https://www.remotion.dev/docs/layout-utils/fit-text
-- Remotion transitions: https://www.remotion.dev/docs/transitions/presentations
-- Remotion motion blur: https://www.remotion.dev/docs/motion-blur
-- GSAP eases: https://gsap.com/docs/v3/Eases/
-- Instagram Reels safe zones (ads): https://www.socialync.io/tools/safe-zones/instagram-reels
+- Remotion timing and easing
+- Remotion spring
+- Remotion fonts
+- Remotion layout utils (`fitText`)
+- Remotion transitions
+- Remotion motion blur
+- GSAP eases
+- Instagram Reels safe zones (ads)

@@ -123,7 +123,7 @@ Order: correct → motivated grade → slight softening → uniform grain → ha
 
 When the footage limits the edit, write these into the report as recommendations for the next shoot:
 
-| Trick | Setup | Why |
+| Trick | How | Why |
 |---|---|---|
 | Film into the shadow side | Key light from the side/back of the subject, camera on the darker side; no flat front light | Texture, steam and depth; the single biggest "expensive" factor |
 | Backlight for food | Light behind the plate or glass, small fill or reflector | Shows steam, syrup, sugar, bubbles |
@@ -188,18 +188,18 @@ When the footage limits the edit, write these into the report as recommendations
 
 ## Sources
 
-- Fstoppers, video gimmicks to avoid: https://fstoppers.com/originals/9-video-gimmicks-avoid-2020-445421
-- Fstoppers, overused effects and tropes: https://fstoppers.com/video/five-overused-video-effects-and-tropes-181231
-- Fstoppers, against fake black bars: https://fstoppers.com/video-editing/please-dont-use-black-bars-videos-anymore-239593
-- Frame.io, how a pro colorist uses film grain: https://blog.frame.io/2023/08/14/how-a-pro-colorist-uses-film-grain/
-- Frame.io, mixed frame rates and retiming: https://blog.frame.io/2019/10/17/mixed-frame-rates-part-3/
-- Adobe, J-cut and L-cut: https://www.adobe.com/creativecloud/video/discover/j-cut-and-l-cut
-- Adobe, invisible cuts: https://www.adobe.com/creativecloud/video/hub/ideas/what-is-an-invisible-cut-in-film.html
-- StudioBinder, match cuts and speed ramps: https://www.studiobinder.com/blog/match-cut/ · https://www.studiobinder.com/blog/how-to-speed-ramp-in-premiere/
-- StudioBinder, Murch's Rule of Six: https://www.studiobinder.com/blog/walter-murch-rule-of-six/
-- PremiumBeat, digital zooms from 4K: https://www.premiumbeat.com/blog/create-digital-zooms-4k-footage
-- No Film School, eased push in post: https://nofilmschool.com/push-post-vashi-nedomanskys-premiere-pro-preset
-- CineD, whip pans: https://www.cined.com/whip-pans-when-and-why-filmmakers-use-them/
-- Dehancer, halation: https://blog.dehancer.com/articles/halation/
-- Editors' critiques of AI-generated ads (failure modes): https://arxiv.org/html/2608.24329
-- Adorama, food videography (HFR, backlight): https://www.adorama.com/alc/tips-food-photography-videography
+- Fstoppers, video gimmicks to avoid
+- Fstoppers, overused effects and tropes
+- Fstoppers, against fake black bars
+- Frame io, how a pro colorist uses film grain
+- Frame io, mixed frame rates and retiming
+- Adobe, J-cut and L-cut
+- Adobe, invisible cuts
+- StudioBinder, match cuts and speed ramps
+- StudioBinder, Murch's Rule of Six
+- PremiumBeat, digital zooms from 4K
+- No Film School, eased push in post
+- CineD, whip pans
+- Dehancer, halation
+- Editors' critiques of AI-generated ads (failure modes)
+- Adorama, food videography (HFR, backlight)

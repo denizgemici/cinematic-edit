@@ -9,7 +9,7 @@ This folder is the edition listed in the Claude directory. It holds the complete
 
 The full edition, with bundled measuring tools (whole-clip scanner, LUT check, beat tracker, plan checker, renderer, QC and Premiere/Resolve export), lives at the root of this repository: https://github.com/denizgemici/cinematic-edit
 
-Requirements: `ffmpeg` and `ffprobe` installed by the user.
+Requirements: `ffmpeg` and `ffprobe` on the user's computer.
 
 Licence: Apache-2.0. Keep the `NOTICE` file when you redistribute. Method and rules © Deniz Gemici.
 

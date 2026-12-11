@@ -274,8 +274,8 @@ Before delivery:
 
 ## 11. Sources
 
-- Film colour schemes (complementary, analogous, triadic): https://www.cined.com/film-color-schemes-cinematic-color-design/
-- Highlight and shadow roll-off: https://blog.frame.io/2024/09/16/what-is-rolloff-a-pro-colorist-explains/
-- Skin tones and the skin line: https://blog.frame.io/2020/10/05/skin-tones-in-davinci-resolve/
-- Restrained teal and orange: https://beverlyboy.com/film-technology/stylized-palettes-teal-orange-done-tastefully-by-constraint/
-- Film stills used for measurements: https://film-grab.com/
+- Film colour schemes (complementary, analogous, triadic)
+- Highlight and shadow roll-off
+- Skin tones and the skin line
+- Restrained teal and orange
+- Film stills used for measurements

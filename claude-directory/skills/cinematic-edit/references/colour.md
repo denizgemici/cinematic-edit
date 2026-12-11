@@ -208,25 +208,25 @@ Limits: no orange "mud" over everything; kitchen steel stays neutral dark grey; 
 
 ## 10. LUT licensing and the grey-patch test
 
-- Manufacturer LUTs are **not redistributable** by this skill. Users download them from the official pages (Sony, Fujifilm, Panasonic, Canon, Nikon, DJI, GoPro, Apple, ARRI). Some need a free account. Never download automatically without the user's consent.
-- Record per format: official URL, expected filename, and the SHA-256 of the user's first verified download; check the hash before use.
+- Manufacturer LUTs are **not redistributable** by this skill. Users get them from the makers' official pages (Sony, Fujifilm, Panasonic, Canon, Nikon, DJI, GoPro, Apple, ARRI). Some need a free account. Never fetch them automatically without the user's consent.
+- Record per format: official source page, expected filename, and the SHA-256 of the user's first verified copy; check the hash before use.
 - Redistributable alternative: compute technical transforms from published formulas with colour-science or OpenColorIO (both BSD-3) and bake a 65³ cube locally.
 - Creative LUTs (community, print emulation): link only, respect the author's licence, never bundle, never as base.
 - **Grey-patch range test (every new cube):** vendors differ on whether 0–1 means legal-expanded (64–940) or full code. Synthesise a frame with a patch at the format's 18 % grey CV (S-Log3 420, F-Log2 400, V-Log 433 …), run the exact chain you will render with (`lut3d` tetrahedral, 16-bit RGB), and check the output grey lands at **40–46 % Y**. About 5 % off means the range assumption is wrong. Also check black stays black and the YUV matrix: camera log is usually BT.709 matrix, Apple Log/HLG/PQ BT.2020 NCL.
 
 ## 11. Sources
 
-- Sony S-Log3 18 % = 41 %: https://helpguide.sony.net/di/pp/v1/en/contents/TP0000909109.html
-- Fujifilm data sheets and LUTs: https://www.fujifilm-x.com/en-gb/support/download/technical-data/ , https://fujifilm-x.com/en-us/support/download/lut/
-- ExifTool Fujifilm tags (0x3803): https://www.exiftool.org/TagNames/FujiFilm.html
-- Panasonic V-Log 18 % = 42 IRE: https://eww.pavc.panasonic.co.jp/dscoi/DC-GH7/html/DC-GH7_DVQP3109_eng/0097.html
-- Nikon N-Log exposure: https://onlinemanual.nikonimglib.com/technicalguide/log_raw/video_recording_editing/en/correct_exposure_10.html
-- Apple Log formula (colour-science): https://colour.readthedocs.io/en/master/_modules/colour/models/rgb/transfer_functions/apple_log_profile.html
-- GoPro GP-Log2: https://gopro.github.io/labs/log/
-- Resolve colour management: https://blog.frame.io/2023/12/04/color-management-cheat-sheet-davinci-resolve/
-- Premiere colour management: https://community.adobe.com/announcements-732/now-released-dramatically-updated-color-management-in-premiere-pro-313927
-- Vectorscope skin line: https://docs.kdenlive.org/en/tips_and_tricks/scopes/vectorscope_i_and_q_lines.html
-- OKLab: https://bottosson.github.io/posts/oklab/
-- YouTube upload colour spec: https://support.google.com/youtube/answer/1722171
-- QuickTime gamma: https://www.cined.com/quicktime-gamma
-- Display preparation (Yedlin): https://www.yedlin.net/DisplayPrepDemo/
+- Sony S-Log3 18 % = 41 %
+- Fujifilm data sheets and LUTs
+- ExifTool Fujifilm tags (0x3803)
+- Panasonic V-Log 18 % = 42 IRE
+- Nikon N-Log exposure
+- Apple Log formula (colour-science)
+- GoPro GP-Log2
+- Resolve colour management
+- Premiere colour management
+- Vectorscope skin line
+- OKLab
+- YouTube upload colour spec
+- QuickTime gamma
+- Display preparation (Yedlin)

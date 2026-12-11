@@ -35,7 +35,7 @@ Underexposed log (1.5–2 stops under is common at events) falls apart if you co
 ## 5. Exports: check the container, not the size
 
 - NLE export presets with the same name can live in different format folders (e.g. "Apple ProRes 422" under MXF OP1a and under QuickTime). The MXF one writes an MXF file even if you name it `.mov`. ffprobe then reports "moov atom not found" and the file looks broken when it is not.
-- After every export, run `ffprobe -show_entries format=format_name,duration -show_entries stream=codec_name,nb_frames` and compare the frame count with the source. Judge the file by this, never by its size or by whether it is still growing.
+- After every export, read the format name, duration, codec and frame count with ffprobe and compare the frame count with the source. Judge the file by this, never by its size or by whether it is still growing.
 - Do not close the project, quit the NLE or start the next job while an export is still writing. If a scripted export call returns before the file is finished, poll the file until it is valid, then continue.
 
 ## 6. Two GPU jobs halve both
@@ -44,7 +44,7 @@ Stabilising (Gyroflow) and exporting (NLE) both lean on the GPU. Running them to
 
 ## 7. Bound every search
 
-When the human asks "where is X", search the obvious places first, in this order: the project's own folders, the camera-card folders, the desktop and downloads, the editing app's project files (they list the media paths they use). Use the camera's file numbering to reason: cameras number clips in sequence, so a shoot on a given day must sit between the numbers of the shoots before and after it. Stop after a few minutes, say what you checked and what you found, and ask where else to look. A 15-minute silent disk crawl is a failure even if it finds the file.
+When the human asks "where is X", search the obvious places first, in this order: the project's own folders, the camera-card folders, the desktop and the browser's save folder, the editing app's project files (they list the media paths they use). Use the camera's file numbering to reason: cameras number clips in sequence, so a shoot on a given day must sit between the numbers of the shoots before and after it. Stop after a few minutes, say what you checked and what you found, and ask where else to look. A 15-minute silent disk crawl is a failure even if it finds the file.
 
 ## 8. End cards
 
@@ -54,7 +54,7 @@ When the human asks "where is X", search the obvious places first, in this order
 
 ## 9. Duplicates
 
-Before handing over a delivery folder, compare files by content, not by name: same duration plus same audio checksum (`ffmpeg -i X -map 0:a -f md5 -`) means the same edit even if the video was encoded twice. Say which ones are duplicates and let the human choose.
+Before handing over a delivery folder, compare files by content, not by name: same duration plus same audio checksum (an MD5 of the decoded audio stream, which ffmpeg can print) means the same edit even if the video was encoded twice. Say which ones are duplicates and let the human choose.
 
 ## 10. Keep this file growing
 

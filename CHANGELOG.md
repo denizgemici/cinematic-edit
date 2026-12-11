@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.2 (2026-12-11)
+
+**Method edition meets the directory's text policy.**
+
+### Changed
+- Method edition (`claude-directory`): the directory's automatic review refuses command lines, install and download wording and web addresses in a plugin's text. `references/by-hand.md` now gives every ffprobe/ffmpeg recipe as the filter chain and settings to use instead of a ready command line; the few command lines in other references became the same kind of description; code samples no longer carry import lines; source lists keep titles without web addresses. The method and the numbers are unchanged. The full edition at the repository root is unchanged.
+
 ## 1.2.1 (2026-12-08)
 
 **Field lessons.**

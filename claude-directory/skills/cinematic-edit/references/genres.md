@@ -189,11 +189,11 @@ Rejected as cheap in premium work: panel collages that fill a grid at 0.3–0.8 
 
 ## 9. Sources
 
-- Chef's Table cinematography (frame rates, slow to real time): https://theasc.com/articles/chefs-table-a-tasting-menu
-- 99% Invisible, *Flying Food* (prep, crave and hero shots): https://99percentinvisible.org/episode/flying-food/transcript/
-- Directing liquid in tabletop: https://shots.net/news/view/choreographing-physics-directing-liquid-in-tabletop
-- Luxury hotel films carried by sound: https://shots.net/news/view/amans-sounds-of-satisfaction
-- Fashion film editing: https://shots.net/news/view/88846-fashion-special-a-more-flattering-cut
-- Jung & Dubois 2023, slow motion and luxury: https://knowledge.insead.edu/marketing/how-slow-motion-video-ads-make-products-more-luxurious
-- Frame.io, mixed frame rates and conforming: https://blog.frame.io/2019/10/17/mixed-frame-rates-part-3/
-- Professional editors on AI cinematic ads (2026): https://arxiv.org/html/2608.24329
+- Chef's Table cinematography (frame rates, slow to real time)
+- 99% Invisible, *Flying Food* (prep, crave and hero shots)
+- Directing liquid in tabletop
+- Luxury hotel films carried by sound
+- Fashion film editing
+- Jung & Dubois 2023, slow motion and luxury
+- Frame io, mixed frame rates and conforming
+- Professional editors on AI cinematic ads (2026)

@@ -144,9 +144,7 @@ Working rules:
 
 Most social viewing is on phone speakers, which roll off below ≈ 150–200 Hz. Simulate it and listen:
 
-```bash
-ffmpeg -i film.mp4 -af "highpass=f=200,lowpass=f=7000" -c:v copy phone_check.mp4
-```
+Copy the picture unchanged and run the audio through `highpass` at 200 Hz and `lowpass` at 7000 Hz into a separate check file.
 
 Pass when the hero sounds and the music's identity (melody, groove) survive and VO intelligibility is unchanged. If the track's identity lives only in sub-bass, it will vanish on phones: pick another track or bring up a mid-range element (stem). Also do one real phone check before delivery.
 
@@ -170,16 +168,16 @@ Pass when the hero sounds and the music's identity (melody, groove) survive and 
 
 ## 10. Sources
 
-- ITU-R BT.1359 (audio/video sync detectability): https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf
-- EBU R128: https://tech.ebu.ch/docs/r/r128-2014.pdf
-- ATSC A/85: https://www.atsc.org/wp-content/uploads/2026/07/A85-2026-07.pdf
-- Netflix sound mix spec: https://backlothelp.netflix.com/hc/en-us/articles/360001794307-Netflix-Sound-Mix-Specifications-Best-Practices-v1-5
-- Spotify loudness normalisation: https://support.spotify.com/artists/article/loudness-normalization/
-- YouTube loudness behaviour: https://productionadvice.co.uk/stats-for-nerds/
-- TikTok ad sound guidance: https://ads.tiktok.com/help/article/tiktok-reservation-topview
-- Walter Murch, "Dense Clarity – Clear Density": https://transom.org/2005/walter-murch/
-- Olsen 1995, silence and recall in ads: https://asu.elsevierpure.com/en/publications/creating-the-contrast-the-influence-of-silence-and-background-mus/
-- Beat This! beat tracker: https://arxiv.org/html/2407.21658v1
-- AAC priming / encoder delay: https://developer.apple.com/documentation/quicktime-file-format/appendix_g_audio_priming_handling_encoder_delay_in_aac.md
-- Two-pass loudnorm: https://dev.to/masonwritescode/two-pass-loudness-normalization-with-ffmpeg-loudnorm-the-right-way-1nm3
-- Professional critiques of AI-made ads: https://arxiv.org/html/2608.24329
+- ITU-R BT.1359 (audio/video sync detectability)
+- EBU R128
+- ATSC A/85
+- Netflix sound mix spec
+- Spotify loudness normalisation
+- YouTube loudness behaviour
+- TikTok ad sound guidance
+- Walter Murch, "Dense Clarity – Clear Density"
+- Olsen 1995, silence and recall in ads
+- Beat This! beat tracker
+- AAC priming / encoder delay
+- Two-pass loudnorm
+- Professional critiques of AI-made ads

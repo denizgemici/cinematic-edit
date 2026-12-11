@@ -4,15 +4,14 @@ description: Edits real camera footage into premium, cinematic brand films and r
 license: Apache-2.0
 metadata:
   author: Deniz Gemici
-  url: https://denizgemici.com
-  version: 1.2.1
+  version: 1.2.2
 ---
 
 # Cinematic Edit
 
 Method by Deniz Gemici, advertising photographer and director. Raw footage in, a director's cut out.
 
-This is the method edition: the workflow, the taste rules and the numbers, with plain ffmpeg/ffprobe recipes for every measurement in `references/by-hand.md`. The full edition, with bundled measuring tools (whole-clip scanner, LUT check, beat tracker, plan checker, renderer, QC, NLE export), is published at https://github.com/denizgemici/cinematic-edit. When a reference file names one of those tools (`probe.py`, `scan.py`, `lutcheck.py`, `beats.py`, `plan_check.py`, `render.py`, `qc.py`, `reference.py`, `export_xml.py`), use the matching recipe in `references/by-hand.md`.
+This is the method edition: the workflow, the taste rules and the numbers, with plain ffmpeg/ffprobe recipes for every measurement in `references/by-hand.md`. The full edition, with bundled measuring tools (whole-clip scanner, LUT check, beat tracker, plan checker, renderer, QC, NLE export), is published at When a reference file names one of those tools (`probe.py`, `scan.py`, `lutcheck.py`, `beats.py`, `plan_check.py`, `render.py`, `qc.py`, `reference.py`, `export_xml.py`), use the matching recipe in `references/by-hand.md`.
 
 The measurements support the eye; **you** look and decide. Taste rules come first, numbers support them.
 
@@ -63,7 +62,7 @@ Ask only what you cannot infer: platform and aspect (9:16, 4:5, 16:9), rough len
 Read every clip's streams (`references/by-hand.md` §1). Resolve every finding before editing:
 - **High frame rate** (≥ 47 fps): slow-motion material; note the clean conform ratio (50→25 = 50 %, 100→25 = 25 %; `references/numbers.md` §1).
 - **24/25/30 fps** clips have no real slow-motion frames; see `references/slow-motion.md` §5 before interpolating.
-- **Log**: get the maker's official log→Rec.709 transform (the user downloads it from the maker; never ship or invent one), or set the NLE's colour-space override.
+- **Log**: get the maker's official log→Rec.709 transform (the user gets it from the maker; never ship or invent one), or set the NLE's colour-space override.
 - **Rotation**: vertical clips stored landscape get rotated, never zoomed.
 - **VFR** (phones): conform to constant frame rate first.
 - **8-bit log**: grade gently.
@@ -155,4 +154,4 @@ When people talk on camera (interview, testimonial, piece-to-camera, a prompted 
 
 ## Safety
 
-This edition ships only text. The recipes call the user's own ffmpeg and ffprobe on the media the user points at and write into folders the user chooses. Nothing is downloaded, uploaded or installed. Third-party tools mentioned in the references (Gyroflow, frame interpolators, NLEs, Remotion, HyperFrames) are suggestions the human installs and runs themselves.
+This edition ships only text. The recipes call the user's own ffmpeg and ffprobe on the media the user points at and write into folders the user chooses. Nothing is fetched, uploaded or added to the system. Third-party tools mentioned in the references (Gyroflow, frame interpolators, NLEs, Remotion, HyperFrames) are suggestions the human sets up and runs themselves.

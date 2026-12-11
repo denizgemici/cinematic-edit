@@ -215,15 +215,15 @@ Run all three before `qc.py` and before showing anyone the cut.
 
 ## 15. Sources
 
-- Murch, *In the Blink of an Eye* (Rule of Six): https://nofilmschool.com/2016/11/6-rules-good-cutting-according-oscar-winning-editor-walter-murch
-- Murch interview on cut frames and blinks: https://www.provideocoalition.com/aotc-murch-bcpc/
-- Dmytryk's rules (teaching summary): https://www.chicagomediaworks.com/2instructworks/3editing_doc/3editing_docdymytryk.html
-- Eisenstein, *The Fourth Dimension in Cinema*: https://www.torch.ox.ac.uk/sitefiles/eisenstein-the-fourth-dimenson-in-cinema.pdf
-- Smith & Henderson 2008, Edit Blindness: https://bop.unibe.ch/JEMR/article/view/2264
-- Smith 2012, Attentional Theory of Cinematic Continuity: https://ualresearchonline.arts.ac.uk/id/eprint/21187/
-- Langkjær et al. 2023, match-action preference: https://lup.lub.lu.se/record/cbd7788c-4320-4a5c-b0e6-e7a55742b782
-- Salt 2011, The Metrics in Cinemetrics: https://cinemetrics.uchicago.edu/article/616e7ecc-7915-4768-b84d-7dec79aa77c2
-- Cutting 2016, evolution of pace: https://link.springer.com/10.1186/s41235-016-0029-0
-- Prétet et al. 2021, music-video cuts and beats: https://arxiv.org/abs/2108.00970
-- Google ABCD guide: https://services.google.com/fh/files/misc/youtube_google_abcd_reference_guide_en.pdf
-- Professional editors on AI cinematic ads (2026): https://arxiv.org/html/2608.24329
+- Murch, *In the Blink of an Eye* (Rule of Six)
+- Murch interview on cut frames and blinks
+- Dmytryk's rules (teaching summary)
+- Eisenstein, *The Fourth Dimension in Cinema*
+- Smith & Henderson 2008, Edit Blindness
+- Smith 2012, Attentional Theory of Cinematic Continuity
+- Langkjær et al. 2023, match-action preference
+- Salt 2011, The Metrics in Cinemetrics
+- Cutting 2016, evolution of pace
+- Prétet et al. 2021, music-video cuts and beats
+- Google ABCD guide
+- Professional editors on AI cinematic ads (2026)

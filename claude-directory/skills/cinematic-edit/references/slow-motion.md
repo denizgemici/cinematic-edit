@@ -58,7 +58,7 @@ Two different things share the name "slow motion":
 |---|---|---|
 | Pour, splash, drop into liquid, fizz | < 0.5 s | Liquid shape lives for milliseconds |
 | Toss, ingredient fall, sauce flick, crumble | 0.05–0.5 s | Layers, texture and crunch become visible |
-| Steam, smoke, flame | continuous | Volume and curl become readable |
+| Steam, smoke, flame | continuous | Volume and swirl become readable |
 | Fabric, hair, dress spin, veil | 0.5–1 s | Weight and drape |
 | A glance, the onset of a smile, a breath | 0.3–1 s | Emotional micro-moment |
 | Hands doing a precise step (plating, garnish, a pen nib) | 1–3 s | The viewer sees the craft |
@@ -166,7 +166,7 @@ A ramp is real time → slow at the peak → back out, inside one shot. Ramp **a
 - Put the peak 2–4 timeline frames inside the hang, and the snap (or the hang start) on a downbeat. One hang per 15 s; it is the hero gesture, not a habit [heuristic].
 - On 24/25/30 fps sources, any k > 1 is invented frames: patterns (b) and (c) are refused on high-risk subjects unless the frame check passes (section 5).
 
-**Outside `render.py`:** the same integral works as one ffmpeg `setpts` expression (`setpts='T(t)'/TB,fps=25`, a nested `if(lt(t,b),segment,…)` of the closed form `T = T_a + k_a·(t−a) + (k_b−k_a)·L·(u³ − u⁴/2)`, u = (t−a)/L). Verify measured frames = round(screen seconds × fps) ± 1 with `ffprobe -count_frames`.
+**Outside `render.py`:** the same integral works as one ffmpeg `setpts` expression (`setpts='T(t)'/TB,fps=25`, a nested `if(lt(t,b),segment,…)` of the closed form `T = T_a + k_a·(t−a) + (k_b−k_a)·L·(u³ − u⁴/2)`, u = (t−a)/L). Verify measured frames = round(screen seconds × fps) ± 1 with ffprobe frame counting.
 
 ---
 
@@ -210,13 +210,9 @@ Recommended order on a Mac: Topaz (if licensed) → Resolve Studio Speed Warp �
 
 `render.py` with `"interpolate": true` runs `minterpolate` (mi_mode=mci, mc_mode=aobmc, me_mode=bidir, vsbmc=1) to fps ÷ speed before `setpts`; without it, a slowed low-fps shot repeats frames and `render.py` warns about judder. `minterpolate` loses frames at the ends of a clip (50 source frames at 4× gave 193 instead of 200). When you need an exact count, pad and trim:
 
-```bash
-# 25p -> 4x slow on 25p: exactly 200 frames from 50
-ffmpeg -i in_25p.mov -vf "minterpolate=fps=100:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff,\
-setpts=N/(25*TB),tpad=stop_mode=clone:stop=16,trim=end_frame=200,setpts=N/(25*TB)" -an -c:v prores_ks -profile:v 3 out.mov
-```
+Example, 25p to 4× slow on 25p, exactly 200 frames from 50: filter chain `minterpolate` to 100 fps (mi_mode mci, mc_mode aobmc, me_mode bidir, vsbmc 1, scene detection fdiff); `setpts` to frame number ÷ (25 × TB); `tpad` cloning the last frame 16 times; `trim` to end frame 200; `setpts` frame number ÷ (25 × TB) again. No audio; encode ProRes (prores_ks, profile 3).
 
-Pad by at least 4 × factor frames, then trim to round(seconds × fps). Encode intermediates as ProRes, not long-GOP H.264. Check that your ffmpeg has `minterpolate`, `setpts` and `tpad` (`ffmpeg -filters`); some bundled builds lack them.
+Pad by at least 4 × factor frames, then trim to round(seconds × fps). Encode intermediates as ProRes, not long-GOP H.264. Check that your ffmpeg lists `minterpolate`, `setpts` and `tpad` among its filters; some bundled builds lack them.
 
 ### 5.4 What to tell the user
 
@@ -241,7 +237,7 @@ Every interpolated or retimed shot is checked frame by frame before anyone sees 
    - faces: eyes, teeth and hairlines that wobble;
    - sharpness pulsing (invented frames softer than real ones, in a rhythm matching the factor);
    - backgrounds that ripple where a foreground object passes.
-3. **Difference curve** (optional, numeric): `ffmpeg -i shot.mov -vf "tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=diff.txt" -f null -`. Flag frames above 2.5 × the rolling median [heuristic], and a saw-tooth whose period equals the factor.
+3. **Difference curve** (optional, numeric): run the shot through `tblend` in difference mode, `signalstats`, and a `metadata` print of the key `lavfi.signalstats.YAVG` to a text file, discarding the output. Flag frames above 2.5 × the rolling median [heuristic], and a saw-tooth whose period equals the factor.
 4. **Round-trip test** (most honest): drop a real frame B between A and C, interpolate B' from A and C, compare B with B'. Low similarity on the subject (SSIM below about 0.90 [heuristic]) means the tool will fail on this shot at higher factors.
 5. **Independent critic:** give the worst frames to the critic agent with the shot-judging prompt.
 
@@ -290,17 +286,17 @@ Full rules: `sound-music.md` §6. In short:
 
 ## 9. Sources
 
-- Jung & Dubois, "When and How Slow Motion Makes Products More Luxurious", *Journal of Marketing Research* 60(6), 2023, doi:10.1177/00222437221146728; summary: https://knowledge.insead.edu/marketing/how-slow-motion-video-ads-make-products-more-luxurious
-- Shoot Online, high-speed shooting: https://www.shootonline.com/spw/high-speed-shooting-why-and-how/
-- No Film School, slow-motion do's and don'ts: https://nofilmschool.com/2018/06/5-things-you-should-and-shouldnt-do-when-shooting-slow-motion
-- Frame.io, mixed frame rates: https://blog.frame.io/2019/10/17/mixed-frame-rates-part-3/
-- RED, flicker-free video: https://www.reddigitalcinema.com/red-101/flicker-free-video-tutorial
-- Sony S&Q help guide: https://helpguide.sony.net/ilc/2050/v1/en/contents/TP1000189492.html
-- Apple, Final Cut Pro speed and video quality: https://support.apple.com/guide/final-cut-pro/ver40b00150/mac
-- Topaz, frame interpolation docs: https://docs.topazlabs.com/topaz-video/filters/frame-interpolation
-- rife-ncnn-vulkan: https://github.com/nihui/rife-ncnn-vulkan ; Practical-RIFE: https://github.com/hzwer/Practical-RIFE
-- Google FILM: https://github.com/google-research/frame-interpolation
-- Apple WWDC25 session 300 (VTFrameProcessor): https://developer.apple.com/videos/play/wwdc2025/300/
-- FFmpeg filters (`minterpolate`, `setpts`, `tpad`): https://ffmpeg.org/ffmpeg-filters.html
-- Boom Box Post, slow-motion sound effects: https://boombox-post.squarespace.com/blog/2017/10/26/lunch-and-learn-sound-effects-editing-slo-mo
-- Benchmarking video frame interpolation (failure on large motion and occlusion): https://arxiv.org/abs/2403.17128
+- Jung & Dubois, "When and How Slow Motion Makes Products More Luxurious", *Journal of Marketing Research* 60(6), 2023, doi:10.1177/00222437221146728
+- Shoot Online, high-speed shooting
+- No Film School, slow-motion do's and don'ts
+- Frame io, mixed frame rates
+- RED, flicker-free video
+- Sony S&Q help guide
+- Apple, Final Cut Pro speed and video quality
+- Topaz, frame interpolation docs
+- rife-ncnn-vulkan ; Practical-RIFE
+- Google FILM
+- Apple WWDC25 session 300 (VTFrameProcessor)
+- FFmpeg filters (`minterpolate`, `setpts`, `tpad`)
+- Boom Box Post, slow-motion sound effects
+- Benchmarking video frame interpolation (failure on large motion and occlusion)
